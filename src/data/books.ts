@@ -287,10 +287,10 @@ export const books: Book[] = [
 // a free-form date. Leave empty array if nothing currently active.
 export const currentlyReading: Book[] = [
   {
-    title: "Guns, Germs, and Steel",
-    author: "Jared Diamond",
-    authorLast: "Diamond",
-    cover: "/books/guns-germs-and-steel.jpg",
+    title: "Gödel, Escher, Bach",
+    author: "Douglas Hofstadter",
+    authorLast: "Hofstadter",
+    cover: "/books/godel-escher-bach.jpg",
   },
   {
     title: "Lord Jim at Home",

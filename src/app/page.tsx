@@ -3,6 +3,8 @@ import { BLUR_DATA_URL } from "@/lib/images";
 import { FaLinkedinIn, FaGithub, FaXTwitter, FaYoutube } from 'react-icons/fa6';
 import { SiSubstack } from 'react-icons/si';
 import { HiEnvelope } from 'react-icons/hi2';
+import LatestProjects from "@/components/latest-projects";
+import { projects } from "@/data/projects";
 
 const socialLinks = [
   { href: "https://www.linkedin.com/in/alexanderyevchenko/", label: "LinkedIn",   Icon: FaLinkedinIn },
@@ -12,6 +14,11 @@ const socialLinks = [
   { href: "https://www.youtube.com/@alexanderyevchenko",     label: "YouTube",    Icon: FaYoutube    },
   { href: "mailto:alexanderyevchenko@gmail.com",             label: "Email",      Icon: HiEnvelope   },
 ];
+
+// Newest first; ties keep their order in projects.ts.
+const latestProjects = [...projects]
+  .sort((a, b) => b.added.localeCompare(a.added))
+  .slice(0, 3);
 
 
 export default function Home() {
@@ -66,16 +73,11 @@ export default function Home() {
       {/* ── Divider ── */}
       <div className="h-px bg-border anim-draw-line anim-delay-5" />
 
-      {/* ── Now ── */}
+      {/* ── Recently ── */}
       <section className="py-8">
         <div className="pl-5 border-l-2 border-accent/50 anim-reveal-up anim-delay-6">
-          <p className="text-xs text-muted uppercase tracking-widest mb-3">Now</p>
-          <p className="text-sm text-foreground/75 leading-relaxed max-w-prose">
-            <span className="font-medium text-foreground/90">Fall 2026:</span>{" "}
-            Recruiting for SWE roles and building out Engineering@Carolina,
-            including fundme, an internal funding database, and a systematic
-            equity backtesting platform.
-          </p>
+          <p className="text-xs text-muted uppercase tracking-widest mb-5">Recently</p>
+          <LatestProjects projects={latestProjects} />
         </div>
       </section>
 

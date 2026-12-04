@@ -13,6 +13,7 @@ export interface Project {
   tags: string[];
   label?: string; // short context/funding badge (used on supporting cards)
   year?: string; // e.g. "2024", "2023–Present"
+  added: string; // ISO date the project was added to the site; the homepage "Recently" shows the newest
   role?: string; // e.g. "Co-founder", "Student Researcher", "Builder"
   status?: string; // e.g. "Active", "Ongoing", "Archived"
   metrics?: ProjectMetric[]; // optional sidebar metadata for hero
@@ -30,6 +31,7 @@ export const projects: Project[] = [
     image: "/projects/cultura.jpg",
     tags: ["React Native", "ML", "Agriculture", "Startup"],
     year: "2024",
+    added: "2026-04-25",
     role: "Co-founder",
     metrics: [
       { label: "Backing", value: "Emergent Ventures · Iris Project · Rideau Hall Foundation" },
@@ -47,6 +49,7 @@ export const projects: Project[] = [
     link: "https://fundme.engineeringatcarolina.org",
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Supabase Auth"],
     year: "2026",
+    added: "2026-09-25",
     role: "Builder",
     status: "Live",
     tier: "feature",
@@ -61,7 +64,8 @@ export const projects: Project[] = [
     link: "https://www.engineeringatcarolina.org",
     tags: ["Next.js", "TypeScript", "Supabase", "GitHub Actions", "Playwright"],
     year: "2026",
-    role: "Vice-President · Built the website",
+    added: "2026-10-24",
+    role: "Vice-President",
     status: "Active",
     tier: "feature",
     featured: true,
@@ -75,6 +79,7 @@ export const projects: Project[] = [
     link: "https://open.spotify.com/show/0CkPu2vTedCtzkTT8vDegj",
     tags: ["Podcast", "Media", "Interviews"],
     year: "2023",
+    added: "2026-04-25",
     role: "Co-host",
     status: "Ongoing",
     tier: "feature",
@@ -82,13 +87,14 @@ export const projects: Project[] = [
     category: "technical",
   },
   {
-    title: "UNC Applied Engineering Lab",
+    title: "UNC Experimental Engineering Lab",
     description:
       "Developing a fully-waterproof, pose and movement-tracking glove for swimmers, designed to optimize hand positioning and improve performance for UNC athletes.",
     image: "/projects/AEL.jpg",
     link: "https://www.unc.edu/posts/2024/08/06/tar-heel-experts-unlock-science-behind-swimming/",
     tags: ["Hardware", "Signal Processing", "Sports Tech"],
     year: "2024",
+    added: "2026-04-25",
     role: "Student Researcher",
     tier: "feature",
     featured: true,
@@ -102,6 +108,7 @@ export const projects: Project[] = [
     link: "https://github.com/alexyev/gpt-from-scratch",
     tags: ["Python", "PyTorch", "NLP", "Transformers"],
     year: "2024",
+    added: "2026-04-25",
     role: "Self-directed",
     tier: "feature",
     featured: true,
@@ -115,10 +122,25 @@ export const projects: Project[] = [
     link: "https://medium.com/@alexanderyevchenko/the-global-food-crisis-addressing-corn-disease-with-computer-vision-74edc76e949",
     tags: ["Computer Vision", "Python", "Agriculture"],
     year: "2023",
+    added: "2026-04-25",
     role: "Independent Research",
     tier: "feature",
     featured: true,
     category: "technical",
+  },
+  {
+    title: "Daisy",
+    description:
+      "A browser demo for Exowatt's challenge: keep every machine online while a 2,000-acre, 23,000-unit P3 site is surveyed and built. Lidar UTVs, each trailed by a drone, survey the land over Starlink, radios bolted to the units daisy-chain every robot's data back to base, and when one fails mid-build the data reroutes without losing a packet.",
+    image: "/projects/daisy.jpg",
+    link: "https://mitec.alexanderyevchenko.com",
+    tags: ["TypeScript", "React", "three.js", "Zustand", "Mesh Networking"],
+    year: "2026",
+    added: "2026-12-04",
+    role: "Builder",
+    label: "MITEC Hack '26 · Exowatt Challenge",
+    tier: "supporting",
+    category: "hackathon",
   },
   {
     title: "Schoolscape",
@@ -128,6 +150,7 @@ export const projects: Project[] = [
     link: "https://schoolscape.alexanderyevchenko.com",
     tags: ["Python", "GeoPandas", "React", "MapLibre", "deck.gl", "Jev"],
     year: "2026",
+    added: "2026-09-29",
     role: "Builder",
     label: "Carolina Data Challenge '26 · 1st Place",
     tier: "supporting",
@@ -141,6 +164,7 @@ export const projects: Project[] = [
     link: "https://devpost.com/software/ace-7kpg46",
     tags: ["AR", "Computer Vision", "Real-time Processing"],
     year: "2025",
+    added: "2026-04-25",
     role: "Builder",
     label: "HoyaHacks '25 · Georgetown",
     tier: "supporting",
@@ -154,6 +178,7 @@ export const projects: Project[] = [
     link: "https://www.claraprep.co/",
     tags: ["AI", "NLP", "Immigration"],
     year: "2024",
+    added: "2026-04-25",
     role: "Builder",
     label: "HackPrinceton '24",
     tier: "supporting",
@@ -167,6 +192,7 @@ export const projects: Project[] = [
     link: "https://youtu.be/r3z1rB29ZLU?si=d9o9UkN0tJxpzoO4",
     tags: ["BCI", "ML", "EEG", "Creative Tech"],
     year: "2022",
+    added: "2026-04-25",
     role: "Builder",
     label: "Hack the North '22 · Winner",
     tier: "supporting",

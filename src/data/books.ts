@@ -239,6 +239,12 @@ export const books: Book[] = [
     cover: "/books/the-bell-jar.jpg",
   },
   {
+    title: "The Last Man Who Knew Everything",
+    author: "Andrew Robinson",
+    authorLast: "Robinson",
+    cover: "/books/the-last-man-who-knew-everything.jpg",
+  },
+  {
     title: "The Little Prince",
     author: "Antoine de Saint-Exupéry",
     authorLast: "Saint-Exupéry",
@@ -299,10 +305,10 @@ export const currentlyReading: Book[] = [
     cover: "/books/lord-jim-at-home.jpg",
   },
   {
-    title: "The Last Man Who Knew Everything",
-    author: "Andrew Robinson",
-    authorLast: "Robinson",
-    cover: "/books/the-last-man-who-knew-everything.jpg",
+    title: "The Goldfinch",
+    author: "Donna Tartt",
+    authorLast: "Tartt",
+    cover: "/books/the-goldfinch.jpg",
   },
 ];
 

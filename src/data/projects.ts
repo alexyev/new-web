@@ -8,12 +8,13 @@ export interface Project {
   description: string;
   oneLiner?: string; // pithy pull-quote for hero treatment
   image: string;
+  imagePosition?: string; // CSS object-position for the crop, e.g. "left"
   video?: string; // short muted demo clip (e.g. "/projects/fundme/demo.mp4") that plays over the image on hover
   link?: string;
   tags: string[];
   label?: string; // short context/funding badge (used on supporting cards)
   year?: string; // e.g. "2024", "2023–Present"
-  added: string; // ISO date the project was added to the site; the homepage "Recently" shows the newest
+  added: string; // ISO date the project was added to the site; the homepage "Recent work" shows the newest
   role?: string; // e.g. "Co-founder", "Student Researcher", "Builder"
   status?: string; // e.g. "Active", "Ongoing", "Archived"
   metrics?: ProjectMetric[]; // optional sidebar metadata for hero
@@ -175,6 +176,7 @@ export const projects: Project[] = [
     description:
       "An interactive, multilingual AI coach to help visa applicants prepare for interviews and navigate the immigration process. Applicants rehearse with Clara, a HeyGen video avatar powered by the GPT API, in a Next.js app.",
     image: "/projects/clara.jpg",
+    imagePosition: "left",
     link: "https://www.claraprep.co/",
     tags: ["AI", "NLP", "Immigration"],
     year: "2024",

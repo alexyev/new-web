@@ -67,7 +67,7 @@ function HeroCard({ project }: { project: Project }) {
       {/* Content column */}
       <div className="flex-1 lg:w-[44%] flex flex-col justify-center py-2">
         {meta && (
-          <p className="text-[11px] text-muted uppercase tracking-[0.2em] mb-5">
+          <p className="eyebrow mb-5">
             {meta}
           </p>
         )}
@@ -82,7 +82,7 @@ function HeroCard({ project }: { project: Project }) {
           </p>
         )}
 
-        <p className="text-sm text-foreground/75 leading-relaxed mb-7">
+        <p className="text-base text-foreground/75 leading-relaxed mb-7">
           {description}
         </p>
 
@@ -90,10 +90,10 @@ function HeroCard({ project }: { project: Project }) {
           <div className="flex flex-wrap gap-x-8 gap-y-4 mb-8 pb-2">
             {metrics.map((m) => (
               <div key={m.label}>
-                <p className="text-[10px] text-muted uppercase tracking-[0.2em] mb-1">
+                <p className="eyebrow mb-1">
                   {m.label}
                 </p>
-                <p className="text-sm text-foreground/85 leading-snug">
+                <p className="text-[15px] text-foreground/85 leading-snug">
                   {m.value}
                 </p>
               </div>
@@ -157,28 +157,28 @@ function FeatureCard({ project }: { project: Project }) {
       </div>
       <div className="px-6 py-5 flex-1 flex flex-col">
         {meta && (
-          <p className="text-[10px] text-muted uppercase tracking-[0.2em] mb-2.5">
+          <p className="eyebrow mb-2.5">
             {meta}
           </p>
         )}
 
         <div className="flex items-start justify-between gap-3 mb-3">
-          <h3 className="font-serif text-xl leading-snug group-hover:text-accent transition-colors duration-200">
+          <h3 className="font-serif text-2xl leading-snug group-hover:text-accent transition-colors duration-200">
             {title}
           </h3>
           {link && (
             <HiArrowUpRight
               size={15}
-              className="flex-shrink-0 mt-1 text-accent/50 group-hover:text-accent group-hover:translate-x-px group-hover:-translate-y-px transition-all duration-300"
+              className="flex-shrink-0 mt-1 text-accent/70 group-hover:text-accent group-hover:translate-x-px group-hover:-translate-y-px transition-all duration-300"
             />
           )}
         </div>
 
-        <p className="text-sm text-foreground/70 leading-relaxed mb-4 flex-1">
+        <p className="text-[15px] text-foreground/70 leading-relaxed mb-4 flex-1">
           {description}
         </p>
 
-        <p className="text-[11px] text-muted tracking-wider">
+        <p className="text-xs text-muted tracking-wide">
           {tags.join(' · ')}
         </p>
       </div>
@@ -186,7 +186,7 @@ function FeatureCard({ project }: { project: Project }) {
   );
 
   const base =
-    'group flex flex-col bg-background rounded-sm shadow-[0_2px_14px_rgba(28,25,21,0.07)] hover:shadow-[0_10px_28px_rgba(28,25,21,0.13)] hover:-translate-y-0.5 transition-all duration-300 w-full md:w-[calc(50%-1rem)]';
+    'group flex flex-col bg-[#FBF7F0] rounded-sm ring-1 ring-foreground/[0.06] shadow-[0_2px_14px_rgba(28,25,21,0.06)] hover:shadow-[0_10px_28px_rgba(28,25,21,0.13)] hover:-translate-y-0.5 transition-all duration-300 w-full';
 
   if (link) {
     return (
@@ -204,12 +204,13 @@ function SupportingCard({ project }: { project: Project }) {
 
   const inner = (
     <article className="flex flex-col sm:flex-row gap-5 sm:gap-8 items-stretch">
-      <div className="relative w-full sm:w-[38%] aspect-[3/2] sm:aspect-auto overflow-hidden rounded-sm flex-shrink-0">
+      <div className="relative w-full sm:w-[38%] aspect-[16/9] sm:aspect-auto overflow-hidden rounded-sm flex-shrink-0">
         <Image
           src={image}
           alt={title}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          style={{ objectPosition: project.imagePosition ?? 'center' }}
           sizes="(max-width: 640px) 100vw, 38vw"
           placeholder="blur"
           blurDataURL={BLUR_DATA_URL}
@@ -224,7 +225,7 @@ function SupportingCard({ project }: { project: Project }) {
 
       <div className="flex-1 flex flex-col justify-center py-1 sm:py-4">
         {label && (
-          <span className="inline-block self-start text-[10px] font-medium uppercase tracking-[0.18em] text-accent bg-accent/10 px-2.5 py-1 rounded-sm mb-3">
+          <span className="inline-block self-start text-[11px] font-medium uppercase tracking-[0.12em] text-accent bg-accent/10 px-2.5 py-1 rounded-full mb-3 -ml-0.5">
             {label}
           </span>
         )}
@@ -236,16 +237,16 @@ function SupportingCard({ project }: { project: Project }) {
           {link && (
             <HiArrowUpRight
               size={16}
-              className="flex-shrink-0 mt-1.5 text-accent/50 group-hover:text-accent group-hover:translate-x-px group-hover:-translate-y-px transition-all duration-300"
+              className="flex-shrink-0 mt-1.5 text-accent/70 group-hover:text-accent group-hover:translate-x-px group-hover:-translate-y-px transition-all duration-300"
             />
           )}
         </div>
 
-        <p className="text-sm text-foreground/70 leading-relaxed mb-4">
+        <p className="text-[15px] text-foreground/70 leading-relaxed mb-4">
           {description}
         </p>
 
-        <p className="text-[11px] text-muted tracking-wider mt-auto">
+        <p className="text-xs text-muted tracking-wide mt-auto">
           {tags.join(' · ')}
         </p>
       </div>
@@ -253,7 +254,7 @@ function SupportingCard({ project }: { project: Project }) {
   );
 
   const base =
-    'group block w-full bg-background rounded-sm shadow-[0_2px_14px_rgba(28,25,21,0.06)] hover:shadow-[0_10px_28px_rgba(28,25,21,0.12)] hover:-translate-y-0.5 transition-all duration-300 p-3 sm:p-4';
+    'group block w-full bg-[#FBF7F0] rounded-sm ring-1 ring-foreground/[0.06] shadow-[0_2px_14px_rgba(28,25,21,0.05)] hover:shadow-[0_10px_28px_rgba(28,25,21,0.12)] hover:-translate-y-0.5 transition-all duration-300 p-3 sm:p-4';
 
   if (link) {
     return (

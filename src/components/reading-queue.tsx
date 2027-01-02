@@ -15,7 +15,7 @@ export default function ReadingQueue({ current, next }: ReadingQueueProps) {
       {/* Currently Reading — horizontal row */}
       {current.length > 0 && (
         <section>
-          <h2 className="font-serif text-xl font-medium mb-4 text-foreground">
+          <h2 className="font-serif text-3xl font-medium mb-7 text-foreground">
             Currently Reading
           </h2>
           <ul className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
@@ -42,10 +42,10 @@ export default function ReadingQueue({ current, next }: ReadingQueueProps) {
                   />
                 </div>
                 <div className="flex-1 min-w-0 pt-0.5">
-                  <p className="font-serif text-base leading-snug text-foreground">
+                  <p className="font-serif text-xl leading-snug text-foreground">
                     {book.title}
                   </p>
-                  <p className="text-sm text-accent italic mt-0.5">
+                  <p className="text-sm text-muted mt-1">
                     {book.author}
                   </p>
                   {book.startedAt && (

@@ -3,11 +3,25 @@
 @tailwind utilities;
 
 :root {
-  --background: #F7F3EE;
-  --foreground: #1C1915;
-  --accent: #C9ADA7;
-  --muted: #8A7E7A;
-  --border: #E5DDD5;
+  --background-rgb: 245 239 229; /* #F5EFE5 soft ivory */
+  --foreground-rgb: 28 25 21;
+  --accent-rgb: 137 80 67;   /* #895043 rosewood, 5.6:1 on paper */
+  --rose-rgb: 201 173 167;   /* #C9ADA7, decoration only: too pale for text */
+  --muted-rgb: 106 94 85;    /* #6A5E55, 5.5:1 on paper */
+  --border-rgb: 226 216 203;
+
+  --background: rgb(var(--background-rgb));
+  --foreground: rgb(var(--foreground-rgb));
+  --accent: rgb(var(--accent-rgb));
+  --rose: rgb(var(--rose-rgb));
+  --muted: rgb(var(--muted-rgb));
+  --border: rgb(var(--border-rgb));
+}
+
+*,
+::before,
+::after {
+  border-color: var(--border);
 }
 
 body {
@@ -17,12 +31,83 @@ body {
   line-height: 1.6;
 }
 
-.scrollbar-hide {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+
+::selection {
+  background: rgb(var(--rose-rgb) / 0.45);
+}
+
+/* One page column for every page and for the header and footer. */
+.page {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 1024px) {
+  .page { padding-inline: 2rem; }
+}
+
+/* Small-caps label used for every meta line. */
+.eyebrow {
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.link-underline {
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--rose-rgb));
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s, color 0.2s;
+}
+.link-underline:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* A section hairline that starts with a short rose stroke. */
+.rule {
+  position: relative;
+}
+.rule::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 3.5rem;
+  height: 2px;
+  background: var(--rose);
+  transform-origin: left;
+}
+
+/* The sentence under a page title, in the heading face. */
+.lede {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-style: italic;
+  font-size: 1.375rem;
+  line-height: 1.35;
+  color: rgb(var(--foreground-rgb) / 0.78);
+  text-wrap: balance;
+}
+@media (min-width: 768px) {
+  .lede { font-size: 1.5rem; }
+}
+
+/* The star beside the name turns half a turn when the name is pointed at. */
+.star-turn {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .star-turn,
+.group:focus-visible .star-turn {
+  transform: rotate(180deg);
 }
 
 /* ── Page-load reveal animations ── */
@@ -57,28 +142,6 @@ body {
   }
 }
 
-@keyframes reveal-left {
-  from {
-    opacity: 0;
-    transform: translateX(-14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes reveal-right {
-  from {
-    opacity: 0;
-    transform: translateX(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
 /*
  * Reveal animations are gated behind `prefers-reduced-motion: no-preference`.
  * Because each rule starts content at `opacity: 0`, FCP/LCP can't fire until the
@@ -97,20 +160,8 @@ body {
     animation: reveal-scale 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  .anim-reveal-left {
-    opacity: 0;
-    animation: reveal-left 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  .anim-reveal-right {
-    opacity: 0;
-    animation: reveal-right 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  .anim-draw-line {
-    transform: scaleX(0);
-    transform-origin: left;
-    animation: draw-line 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  .rule::before {
+    animation: draw-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards;
   }
 
   .anim-delay-1 { animation-delay: 0.04s; }
@@ -123,20 +174,4 @@ body {
   .anim-delay-8 { animation-delay: 0.32s; }
   .anim-delay-9 { animation-delay: 0.36s; }
   .anim-delay-10 { animation-delay: 0.40s; }
-
-  /* Stagger children — apply to parent, children auto-cascade */
-  .anim-stagger > * {
-    opacity: 0;
-    animation: reveal-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  .anim-stagger > *:nth-child(1) { animation-delay: 0.05s; }
-  .anim-stagger > *:nth-child(2) { animation-delay: 0.10s; }
-  .anim-stagger > *:nth-child(3) { animation-delay: 0.15s; }
-  .anim-stagger > *:nth-child(4) { animation-delay: 0.20s; }
-  .anim-stagger > *:nth-child(5) { animation-delay: 0.24s; }
-  .anim-stagger > *:nth-child(6) { animation-delay: 0.28s; }
-  .anim-stagger > *:nth-child(7) { animation-delay: 0.31s; }
-  .anim-stagger > *:nth-child(8) { animation-delay: 0.34s; }
-  .anim-stagger > *:nth-child(9) { animation-delay: 0.37s; }
-  .anim-stagger > *:nth-child(10) { animation-delay: 0.40s; }
 }

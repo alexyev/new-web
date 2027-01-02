@@ -1,62 +1,99 @@
 import Image from 'next/image';
+import { HiArrowUpRight } from 'react-icons/hi2';
+import { SiSubstack } from 'react-icons/si';
 import { articles } from '@/data/writing';
 import { BLUR_DATA_URL } from '@/lib/images';
+import PageHead from '@/components/page-head';
+
+const platformName = { substack: 'Substack', medium: 'Medium' } as const;
 
 export default function Writing() {
+  const [lead, ...rest] = articles;
+
   return (
-    <main className="w-full pb-24">
+    <main className="page pb-8">
+      <PageHead
+        title="Writing"
+        lede="Essays, technical pieces, and reflections."
+        aside={
+          <a
+            href="https://yevch3nko.substack.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 border border-foreground/80 text-sm font-medium px-4 h-11 rounded-sm hover:bg-foreground hover:text-background transition-colors duration-200"
+          >
+            <SiSubstack size={13} aria-hidden />
+            Subscribe on Substack
+          </a>
+        }
+      />
 
-      {/* ── Writing ── */}
-      <section className="pt-12 px-4 lg:px-8 max-w-4xl mx-auto">
-        <h1 className="font-serif text-4xl font-medium mb-2 anim-reveal-left">Writing</h1>
-        <p className="text-sm text-muted mb-12 anim-reveal-up anim-delay-1">
-          Essays, technical pieces, and reflections.
-        </p>
-
-        <div className="flex flex-wrap justify-center gap-8 anim-stagger">
-          {articles.map((article, i) => (
-            <a
-              key={article.url}
-              href={article.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col bg-background rounded-sm shadow-[0_2px_12px_rgba(28,25,21,0.07)] hover:shadow-[0_6px_24px_rgba(28,25,21,0.13)] hover:-translate-y-0.5 transition-all duration-300 w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.334rem)]"
-            >
-              {/* Cover */}
-              <div className="relative aspect-[3/2] overflow-hidden rounded-t-sm">
-                {article.coverImage ? (
-                  <Image
-                    src={article.coverImage}
-                    alt={article.title}
-                    fill
-                    className="object-cover"
-                    style={{ objectPosition: article.imagePosition ?? 'top' }}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    /* Eager-load the first row (above the fold) so the LCP cover isn't lazy-loaded */
-                    priority={i < 3}
-                    placeholder="blur"
-                    blurDataURL={BLUR_DATA_URL}
-                  />
-                ) : (
-                  <div className="absolute inset-0 bg-border/50 flex items-center justify-center">
-                    <span className="font-serif text-sm text-muted italic px-6 text-center leading-relaxed">
-                      {article.title}
-                    </span>
-                  </div>
-                )}
-              </div>
-
-              {/* Title */}
-              <div className="px-5 py-4 flex-1 flex items-start">
-                <h2 className="font-serif text-lg leading-snug text-foreground group-hover:text-accent transition-colors duration-200">
-                  {article.title}
-                </h2>
-              </div>
-            </a>
-          ))}
+      {/* ── Latest essay ── */}
+      <a
+        href={lead.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="rule group grid md:grid-cols-[1.45fr_1fr] gap-6 md:gap-12 items-center border-t border-border pt-8 pb-12 md:pb-16"
+      >
+        <div className="relative aspect-[3/2] overflow-hidden rounded-sm">
+          {lead.coverImage && (
+            <Image
+              src={lead.coverImage}
+              alt=""
+              fill
+              className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+              style={{ objectPosition: lead.imagePosition ?? 'top' }}
+              sizes="(max-width: 768px) 100vw, 60vw"
+              priority
+              placeholder="blur"
+              blurDataURL={BLUR_DATA_URL}
+            />
+          )}
         </div>
-      </section>
+        <div>
+          <p className="eyebrow !text-accent">Latest essay</p>
+          <h2 className="font-serif text-4xl md:text-5xl leading-[1.05] mt-3 group-hover:text-accent transition-colors duration-200">
+            {lead.title}
+          </h2>
+          <p className="inline-flex items-center gap-1.5 text-sm text-muted mt-5">
+            Read on {platformName[lead.platform]}
+            <HiArrowUpRight size={13} className="text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </p>
+        </div>
+      </a>
 
+      {/* ── Everything else ── */}
+      {/* Flex, not grid: a lone last card stays centred. */}
+      <div className="flex flex-wrap justify-center gap-x-5 md:gap-x-8 gap-y-9 md:gap-y-12 rule border-t border-border pt-10">
+        {rest.map((article) => (
+          <a
+            key={article.url}
+            href={article.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block w-[calc(50%-0.625rem)] md:w-[calc((100%-4rem)/3)]"
+          >
+            <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-border/50">
+              {article.coverImage ? (
+                <Image
+                  src={article.coverImage}
+                  alt=""
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  style={{ objectPosition: article.imagePosition ?? 'top' }}
+                  sizes="(max-width: 768px) 50vw, 33vw"
+                  placeholder="blur"
+                  blurDataURL={BLUR_DATA_URL}
+                />
+              ) : null}
+            </div>
+            <h2 className="font-serif text-lg md:text-2xl leading-snug mt-3 md:mt-4 group-hover:text-accent transition-colors duration-200">
+              {article.title}
+            </h2>
+            <p className="eyebrow mt-1.5">{platformName[article.platform]}</p>
+          </a>
+        ))}
+      </div>
     </main>
   );
 }

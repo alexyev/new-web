@@ -8,6 +8,8 @@ export interface Experience {
   image?: string;
   imageFit?: "cover" | "contain";
   upcoming?: boolean;
+  /** Puts this role in the homepage "Now" block; the text follows "<role> at <company>, ". */
+  now?: string;
 }
 
 export const experiences: Experience[] = [
@@ -20,6 +22,7 @@ export const experiences: Experience[] = [
       "Technical Chair at Carolina's premier student organization for AI and machine learning. Lead the team building SkyJEPA, a JEPA-style latent world model that learns from both camera frames and flight telemetry to control a custom quadrotor's motors, with the goal of zero-shot sim-to-real transfer. Own the technical roadmap, from an in-house drone build on PX4 to the custom simulation environment that generates our training data.",
     link: "https://www.ai-unc.com/",
     image: "/projects/aiunc.jpg",
+    now: "leading the team building SkyJEPA.",
   },
   {
     role: "Carbon Credits Intern",
